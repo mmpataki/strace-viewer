@@ -631,13 +631,14 @@ td.subtask-pid {
   background: var(--accent);
 }
 
-/* Column widths */
-#syscall-table th:nth-child(1) { width: 50px; }
-#syscall-table th:nth-child(2) { width: 120px; }
-#syscall-table th:nth-child(3) { width: 140px; }
-#syscall-table th:nth-child(4) { width: auto; }
-#syscall-table th:nth-child(5) { width: 80px; }
-#syscall-table th:nth-child(6) { width: 80px; }
+/* Column widths — use classes, not nth-child, so hidden .col-pid doesn't shift indices */
+#syscall-table .col-idx    { width: 50px; }
+#syscall-table .col-pid    { width: 80px; }
+#syscall-table .col-ts     { width: 140px; }
+#syscall-table .col-name   { width: 120px; }
+#syscall-table .col-args   { width: auto; }
+#syscall-table .col-result { width: 80px; }
+#syscall-table .col-dur    { width: 80px; }
 
 #syscall-table td {
   padding: 4px 8px;

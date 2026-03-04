@@ -438,8 +438,10 @@ $('#subtask-toggle').addEventListener('change', (e) => {
   includeSubtasks = e.target.checked;
   // Show/hide PID column
   $$('.col-pid').forEach(el => el.classList.toggle('hidden', !includeSubtasks));
-  renderDetail();
+  // Reset syscall name filter since the data scope changed
+  selectedSyscallNames.clear();
   populateSyscallFilter();
+  renderDetail();
 });
 
 // Collect all descendant PIDs (recursive)
@@ -718,6 +720,10 @@ function populateSyscallFilter() {
       if (cb.checked) {
         selectedSyscallNames.add(n);
       } else {
+        // If set is empty (meaning "all"), populate it first so we can subtract
+        if (selectedSyscallNames.size === 0) {
+          for (const s of sorted) selectedSyscallNames.add(s);
+        }
         selectedSyscallNames.delete(n);
       }
       if (selectedSyscallNames.size === sorted.length) selectedSyscallNames.clear();
