@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>strace Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top bar -->
+  <header id="toolbar">
+    <h1>strace Viewer</h1>
+    <div id="file-controls">
+      <label id="file-label" for="file-input">Choose strace output file&hellip;</label>
+      <input type="file" id="file-input" accept=".txt,.log,.strace,.out" />
+      <span id="file-name"></span>
+      <button id="btn-demo" title="Load a built-in demo trace">Load Demo</button>
+    </div>
+    <div id="stats"></div>
+  </header>
+
+  <!-- Main layout -->
+  <main id="app">
+    <!-- Left panel: process/thread tree -->
+    <aside id="tree-panel">
+      <div class="panel-header">
+        <div class="panel-header-row">
+          <h2>Process / Thread Tree</h2>
+          <button id="btn-expand-all" title="Expand all nodes">Expand All</button>
+          <button id="btn-collapse-all" title="Collapse all nodes">Collapse All</button>
+        </div>
+        <input type="text" id="tree-search" placeholder="Filter by PID / name&hellip;" />
+      </div>
+      <div id="tree-container"></div>
+    </aside>
+
+    <!-- Resizer -->
+    <div id="resizer"></div>
+
+    <!-- Right panel: syscall list -->
+    <section id="detail-panel">
+      <div class="panel-header">
+        <h2 id="detail-title">Select a process or thread</h2>
+        <div id="detail-controls">
+          <input type="text" id="syscall-search" placeholder="Search text in args, result, raw…" />
+        </div>
+      </div>
+      <!-- Filter bar -->
+      <div id="filter-bar">
+        <div class="filter-group">
+          <label class="toggle-label" for="subtask-toggle">
+            <input type="checkbox" id="subtask-toggle" />
+            <span>Include sub-tasks</span>
+          </label>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Result:</span>
+          <div class="filter-pills" id="result-filter">
+            <button class="pill active" data-value="all">All</button>
+            <button class="pill" data-value="ok">✓ Success</button>
+            <button class="pill" data-value="err">✗ Error</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Show:</span>
+          <div class="filter-pills" id="type-filter">
+            <button class="pill active" data-value="all">All</button>
+            <button class="pill" data-value="syscalls">Syscalls</button>
+            <button class="pill" data-value="signals">Signals</button>
+            <button class="pill" data-value="exits">Exits</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Syscall:</span>
+          <div id="syscall-name-filter">
+            <button id="syscall-name-btn" class="pill">All names ▾</button>
+            <div id="syscall-name-dropdown" class="filter-dropdown hidden">
+              <input type="text" id="syscall-name-search" placeholder="Search syscall name…" />
+              <div id="sn-actions">
+                <button id="sn-select-all">All</button>
+                <button id="sn-clear-all">None</button>
+              </div>
+              <div id="sn-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="detail-stats"></div>
+      <div id="syscall-table-wrap">
+        <table id="syscall-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="col-pid hidden">PID/TID</th>
+              <th>Timestamp</th>
+              <th>Syscall</th>
+              <th>Arguments</th>
+              <th>Result</th>
+              <th>Duration</th>
+            </tr>
+          </thead>
+          <tbody id="syscall-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
